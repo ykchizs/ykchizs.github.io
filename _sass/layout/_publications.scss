@@ -7,6 +7,12 @@
   flex-direction: column;
   gap: 1.25em;
   margin: 1.25em 0 0.75em;
+
+  /* On wide screens the theme reserves an empty right-hand column
+     (suffix of 2/12); let the cards extend into it for longer title lines. */
+  @include breakpoint($large) {
+    margin-right: -25%;
+  }
 }
 
 .pub-item {
@@ -16,7 +22,9 @@
   padding: 1em;
   border: 1px solid var(--global-border-color);
   border-radius: 8px;
-  background-color: var(--global-bg-color);
+  /* subtle tint of the theme color; follows light/dark mode */
+  background-color: var(--global-footer-bg-color);
+  background-color: color-mix(in srgb, var(--global-base-color) 6%, var(--global-bg-color));
   transition: box-shadow 0.2s ease, border-color 0.2s ease;
 
   &:hover {
@@ -26,8 +34,8 @@
 }
 
 .pub-thumb {
-  flex: 0 0 40%;
-  max-width: 40%;
+  flex: 0 0 34%;
+  max-width: 34%;
   display: flex;
   align-items: center;
   justify-content: center;
