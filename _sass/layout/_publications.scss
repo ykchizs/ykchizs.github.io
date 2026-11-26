@@ -1,0 +1,129 @@
+/* ==========================================================================
+   PUBLICATION LIST (figure on the left, details on the right)
+   ========================================================================== */
+
+.pub-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25em;
+  margin: 1.25em 0 0.75em;
+}
+
+.pub-item {
+  display: flex;
+  align-items: center;
+  gap: 1.5em;
+  padding: 1em;
+  border: 1px solid var(--global-border-color);
+  border-radius: 8px;
+  background-color: var(--global-bg-color);
+  transition: box-shadow 0.2s ease, border-color 0.2s ease;
+
+  &:hover {
+    border-color: var(--global-dark-border-color);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+  }
+}
+
+.pub-thumb {
+  flex: 0 0 40%;
+  max-width: 40%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 150px;
+  padding: 6px;
+  border-radius: 6px;
+  /* figures have white backgrounds, keep them on white in dark mode too */
+  background-color: #fff;
+  overflow: hidden;
+
+  img {
+    max-width: 100%;
+    max-height: 100%;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    transition: transform 0.25s ease;
+  }
+
+  &:hover img {
+    transform: scale(1.03);
+  }
+}
+
+.pub-info {
+  flex: 1 1 auto;
+  min-width: 0;
+  line-height: 1.5;
+}
+
+.pub-title {
+  font-size: 1em;
+  font-weight: 700;
+  color: var(--global-text-color);
+  margin-bottom: 0.35em;
+}
+
+.pub-authors {
+  font-size: 0.85em;
+  color: var(--global-text-color);
+  margin-bottom: 0.25em;
+
+  strong {
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+}
+
+.pub-venue {
+  font-size: 0.85em;
+  font-style: italic;
+  font-weight: 600;
+  color: var(--global-base-color);
+  margin-bottom: 0.5em;
+}
+
+.pub-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5em;
+
+  a {
+    display: inline-block;
+    padding: 0.2em 0.8em;
+    font-size: 0.75em;
+    font-weight: 600;
+    text-decoration: none;
+    color: var(--global-link-color);
+    border: 1px solid var(--global-link-color);
+    border-radius: 999px;
+    transition: background-color 0.2s ease, color 0.2s ease;
+
+    &:hover {
+      color: var(--global-bg-color);
+      background-color: var(--global-link-color);
+    }
+  }
+}
+
+.pub-note {
+  font-size: 0.75em;
+  color: var(--global-text-color);
+  opacity: 0.75;
+}
+
+@include breakpoint(max-width $small) {
+  .pub-item {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.9em;
+  }
+
+  .pub-thumb {
+    flex-basis: auto;
+    max-width: 100%;
+    height: auto;
+    max-height: 220px;
+  }
+}

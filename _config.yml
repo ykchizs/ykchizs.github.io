@@ -16,7 +16,7 @@ description              : &description "Yankuan Chi's academic portfolio"   # U
 url                      : https://ykchizs.github.io/ # The base hostname & protocol for your site e.g. "https://[your GitHub username].github.io",
                                                            # or if you already have some other page hosted on Github then use "https://[your GitHub username].github.io/[Your Repo Name]"
 baseurl                  : "" # the subpath of your site, e.g. "/blog"
-repository               : "https://ykchizs.github.io/"
+repository               : "ykchizs/ykchizs.github.io"
 
 # Site Author - The following control what appear as part of the author content on the side bar.
 #               If a field is blank the icon and link will not appear, otherwise it will be shown.
@@ -192,6 +192,29 @@ exclude:
   - README
   - tmp
   - vendor
+  # Template demo pages (unused; nothing links to them). Remove a line to enable that page.
+  - _pages/archive-layout-with-content.md
+  - _pages/category-archive.html
+  - _pages/collection-archive.html
+  - _pages/cv-json.md
+  - _pages/cv.md
+  - _pages/markdown.md
+  - _pages/non-menu-page.md
+  - _pages/page-archive.html
+  - _pages/portfolio.html
+  - _pages/publications.html
+  - _pages/tag-archive.html
+  - _pages/talkmap.html
+  - _pages/talks.html
+  - _pages/teaching.html
+  - _pages/terms.md
+  - _pages/year-archive.html
+  - talkmap
+  - talkmap.ipynb
+  - talkmap.py
+  - talkmap_out.ipynb
+  - markdown_generator
+  - scripts
 keep_files:
   - .git
   - .svn
@@ -222,16 +245,16 @@ kramdown:
 # These settings control the types of collections used by the template
 collections:
   teaching:
-    output: true
+    output: false # template sample content; set to true once you add real entries
     permalink: /:collection/:path/
   publications:
-    output: true
+    output: false # template sample content; set to true once you add real entries
     permalink: /:collection/:path/
   portfolio:
-    output: true
+    output: false # template sample content; set to true once you add real entries
     permalink: /:collection/:path/
   talks:
-    output: true
+    output: false # template sample content; set to true once you add real entries
     permalink: /:collection/:path/
 
 
@@ -242,6 +265,7 @@ defaults:
       path: ""
       type: posts
     values:
+      published: false # the posts in _posts are template samples; remove this line to start blogging
       layout: single
       author_profile: true
       read_time: true
